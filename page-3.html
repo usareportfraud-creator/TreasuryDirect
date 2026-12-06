@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TreasuryDirect - Individual Account Application</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #1b1b1b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    /* Official US Gov Top Banner */
+    .gov-banner {
+      background-color: #0b2545;
+      color: #ffffff;
+      font-size: 12px;
+      border-bottom: 1px solid #071a33;
+    }
+
+    .gov-banner-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 5px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gov-flag {
+      width: 18px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .gov-banner-text {
+      color: #e6edf5;
+    }
+
+    .gov-divider {
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0 2px;
+    }
+
+    .gov-how-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #9ec5fe;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .gov-how-btn:hover {
+      color: #ffffff;
+    }
+
+    .gov-how-btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .gov-how-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .gov-drawer {
+      display: none;
+      background-color: #f0f4f8;
+      color: #1b1b1b;
+      border-bottom: 1px solid #c5cdd6;
+    }
+
+    .gov-drawer.open {
+      display: block;
+    }
+
+    .gov-drawer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      font-size: 12.5px;
+    }
+
+    .gov-drawer-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .gov-drawer-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #c5cdd6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #003366;
+    }
+
+    .gov-drawer-item strong {
+      display: block;
+      color: #0b2545;
+      margin-bottom: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: #ffffff;
+    }
+
+    .site-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .treasury-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .treasury-seal {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+    }
+
+    .treasury-title {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 23px;
+      color: #162e51;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .td-logo {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: baseline;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .td-logo-green {
+      color: #6cb33f;
+      font-weight: 400;
+    }
+
+    .td-logo-navy {
+      color: #003a70;
+      font-weight: 600;
+    }
+
+    .td-logo-reg {
+      font-size: 11px;
+      color: #003a70;
+      vertical-align: super;
+      margin-left: 1px;
+      font-weight: 600;
+    }
+
+    /* Navigation Bar */
+    .main-nav {
+      background: linear-gradient(180deg, #0b417a 0%, #06305d 100%);
+      color: #ffffff;
+      position: relative;
+      z-index: 30;
+    }
+
+    .main-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      height: 38px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0 18px;
+      height: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-btn.home-btn {
+      padding: 0 14px 0 4px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn[aria-expanded="true"] {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 245px;
+      background: #ffffff;
+      border: 1px solid #c5cdd6;
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      padding: 6px 0;
+      z-index: 50;
+    }
+
+    .nav-dropdown.open {
+      display: block;
+    }
+
+    .nav-dropdown-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #162e51;
+      cursor: pointer;
+    }
+
+    .nav-dropdown-item:hover {
+      background-color: #e8f1fa;
+      color: #003a70;
+    }
+
+    .nav-dropdown-divider {
+      height: 1px;
+      background: #e1e5ea;
+      margin: 4px 0;
+    }
+
+    /* Main Content Container */
+    .main-content {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 18px 14px;
+      flex: 1;
+    }
+
+    .page-title {
+      margin: 0 0 4px 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b2d56;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      margin: 0 0 14px 0;
+      font-size: 13.5px;
+      color: #2b2b2b;
+    }
+
+    /* Section Cards */
+    .form-section {
+      border: 1px solid #c5cdd6;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-header {
+      background: linear-gradient(180deg, #0b417a 0%, #073362 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      letter-spacing: 0.005em;
+    }
+
+    .section-body {
+      padding: 12px 18px;
+      background: #ffffff;
+    }
+
+    /* Two-column form grid matching mockup */
+    .form-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 34px;
+      align-items: start;
+    }
+
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      column-gap: 10px;
+      align-items: center;
+    }
+
+    .field-label {
+      font-size: 13px;
+      color: #1b1b1b;
+      font-weight: 400;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .req-star {
+      color: #d32f2f;
+      font-weight: 600;
+    }
+
+    .field-control-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      height: 30px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1b1b1b;
+      background-color: #ffffff;
+      border: 1px solid #b8c2cc;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input::placeholder {
+      color: #8c96a0;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: #005ea2;
+      box-shadow: 0 0 0 2px rgba(0, 94, 162, 0.18);
+    }
+
+    .form-input.invalid,
+    .form-select.invalid {
+      border-color: #c92a2a;
+      background-color: #fffafa;
+    }
+
+    .form-input.invalid:focus,
+    .form-select.invalid:focus {
+      box-shadow: 0 0 0 2px rgba(201, 42, 42, 0.16);
+    }
+
+    .form-input.has-icon {
+      padding-right: 30px;
+    }
+
+    .form-select {
+      padding-right: 26px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231b1b1b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      cursor: pointer;
+    }
+
+    .form-select.placeholder-selected {
+      color: #1b1b1b;
+    }
+
+    .calendar-trigger {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 2px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #34475b;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .calendar-trigger:hover {
+      background-color: #eef3f8;
+      color: #003a70;
+    }
+
+    .hidden-date-picker {
+      position: absolute;
+      right: 4px;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Radio Group */
+    .radio-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 30px;
+    }
+
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #1b1b1b;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .radio-label input[type="radio"] {
+      accent-color: #005ea2;
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Error message (hidden unless invalid) */
+    .field-error {
+      display: none;
+      color: #c92a2a;
+      font-size: 11.5px;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Section 4 Certification Box */
+    .cert-box {
+      background-color: #e8f1fa;
+      border: 1px solid #b5cde5;
+      border-radius: 5px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cert-box.invalid {
+      border-color: #c92a2a;
+      background-color: #fff5f5;
+    }
+
+    .cert-info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #005ea2;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 1px;
+    }
+
+    .cert-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: #1b1b1b;
+      line-height: 1.4;
+    }
+
+    .cert-check-wrap input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 2px 0 0 0;
+      accent-color: #005ea2;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Action Buttons */
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(180deg, #0b63ae 0%, #005197 100%);
+      color: #ffffff;
+      border: 1px solid #004987;
+      border-radius: 5px;
+      padding: 7px 36px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(180deg, #085598 0%, #00427c 100%);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-cancel {
+      background: #ffffff;
+      color: #1b1b1b;
+      border: 1px solid #8c96a0;
+      border-radius: 5px;
+      padding: 7px 30px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-cancel:hover {
+      background-color: #f3f5f8;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 18px 14px;
+    }
+
+    .footer-inner {
+      border-top: 1px solid #d9e0e7;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #3d4852;
+    }
+
+    .footer-info-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #1b1b1b;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mockup-pill {
+      background-color: #eaf0f6;
+      color: #2b4865;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid #d5e0eb;
+      white-space: nowrap;
+    }
+
+    /* Validation Summary Banner (hidden unless submit fails) */
+    .error-summary {
+      display: none;
+      background-color: #fff5f5;
+      border: 1px solid #e08b8b;
+      border-left: 4px solid #c92a2a;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #7a1717;
+    }
+
+    .error-summary.visible {
+      display: block;
+    }
+
+    .error-summary strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* In-page Modal Overlay */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.52);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid #c5cdd6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(180deg, #0b417a 0%, #073362 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      color: #1b1b1b;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid #e1e5ea;
+      background: #f7f9fb;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      background: #f7f9fc;
+      border: 1px solid #d8e1ea;
+      border-radius: 5px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+
+    .summary-item label {
+      display: block;
+      font-size: 11px;
+      color: #52606d;
+      margin-bottom: 1px;
+    }
+
+    .summary-item span {
+      font-weight: 600;
+      color: #162e51;
+      word-break: break-word;
+    }
+
+    .badge-success {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .tool-box {
+      background: #f7f9fc;
+      border: 1px solid #d8e1ea;
+      border-radius: 5px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .tool-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0b2545;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-size: 13px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 820px) {
+      .form-grid-2col {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      .gov-drawer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .main-nav-inner {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 4px 10px;
+      }
+      .nav-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .nav-sep {
+        display: none;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .gov-banner, .main-nav, .form-actions, .mockup-pill, .modal-backdrop, .toast {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top U.S. Government Banner -->
+    <div class="gov-banner">
+      <div class="gov-banner-inner">
+        <svg class="gov-flag" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="19" height="10" fill="#b22234"/>
+          <path d="M0 1.54h19M0 3.08h19M0 4.62h19M0 6.15h19M0 7.69h19M0 9.23h19" stroke="#fff" stroke-width="0.77"/>
+          <rect width="7.6" height="5.38" fill="#3c3b6e"/>
+          <g fill="#fff">
+            <circle cx="1.3" cy="1.1" r="0.35"/><circle cx="2.8" cy="1.1" r="0.35"/><circle cx="4.3" cy="1.1" r="0.35"/><circle cx="5.8" cy="1.1" r="0.35"/>
+            <circle cx="2.0" cy="2.1" r="0.35"/><circle cx="3.5" cy="2.1" r="0.35"/><circle cx="5.0" cy="2.1" r="0.35"/><circle cx="6.5" cy="2.1" r="0.35"/>
+            <circle cx="1.3" cy="3.1" r="0.35"/><circle cx="2.8" cy="3.1" r="0.35"/><circle cx="4.3" cy="3.1" r="0.35"/><circle cx="5.8" cy="3.1" r="0.35"/>
+            <circle cx="2.0" cy="4.2" r="0.35"/><circle cx="3.5" cy="4.2" r="0.35"/><circle cx="5.0" cy="4.2" r="0.35"/><circle cx="6.5" cy="4.2" r="0.35"/>
+          </g>
+        </svg>
+        <span class="gov-banner-text">An official website of the United States government</span>
+        <span class="gov-divider">|</span>
+        <button type="button" class="gov-how-btn" id="govHowBtn" aria-expanded="false" aria-controls="govDrawer">
+          <span>Here's how you know</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable "Here's how you know" Drawer -->
+    <div class="gov-drawer" id="govDrawer">
+      <div class="gov-drawer-inner">
+        <div class="gov-drawer-item">
+          <div class="gov-drawer-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Official websites use .gov</strong>
+            A <strong>.gov</strong> website belongs to an official government organization in the United States. (Note: this page is an interactive illustrative application mockup.)
+          </div>
+        </div>
+        <div class="gov-drawer-item">
+          <div class="gov-drawer-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Secure .gov websites use HTTPS</strong>
+            A lock or <strong>https://</strong> means you've safely connected to the .gov website. Sensitive fields in this mockup are validated locally in your browser.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="#top" class="treasury-brand" id="brandHomeLink">
+          <!-- Crisp U.S. Department of the Treasury Seal SVG -->
+          <svg class="treasury-seal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="U.S. Department of the Treasury Seal">
+            <circle cx="60" cy="60" r="57" fill="#0d3b75" stroke="#c8d4e3" stroke-width="2"/>
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#f0d959" stroke-width="1.2"/>
+            <circle cx="60" cy="60" r="39" fill="#0b2f5e" stroke="#f0d959" stroke-width="1.2"/>
+            <defs>
+              <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+            </defs>
+            <text fill="#ffffff" font-family="Georgia, serif" font-size="8.6" font-weight="bold" letter-spacing="1.05">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">THE DEPARTMENT OF THE TREASURY</textPath>
+            </text>
+            <text x="60" y="111" fill="#ffffff" font-family="Georgia, serif" font-size="10.5" font-weight="bold" text-anchor="middle" letter-spacing="1">1789</text>
+            <!-- Shield -->
+            <path d="M37,35 Q49,38 60,31 Q71,38 83,35 L83,63 Q83,81 60,92 Q37,81 37,63 Z" fill="#f3dd4e" stroke="#183a66" stroke-width="1.5"/>
+            <!-- Chevron -->
+            <path d="M38,63 L60,49 L82,63 L82,72 L60,58 L38,72 Z" fill="#3283b8"/>
+            <!-- 13 Stars on Chevron -->
+            <g fill="#ffffff">
+              <circle cx="43" cy="64" r="1.2"/><circle cx="46.5" cy="61.8" r="1.2"/><circle cx="50" cy="59.6" r="1.2"/>
+              <circle cx="53.5" cy="57.4" r="1.2"/><circle cx="57" cy="55.2" r="1.2"/><circle cx="60" cy="53.5" r="1.3"/>
+              <circle cx="63" cy="55.2" r="1.2"/><circle cx="66.5" cy="57.4" r="1.2"/><circle cx="70" cy="59.6" r="1.2"/>
+              <circle cx="73.5" cy="61.8" r="1.2"/><circle cx="77" cy="64" r="1.2"/>
+              <circle cx="58" cy="58" r="1.1"/><circle cx="62" cy="58" r="1.1"/>
+            </g>
+            <!-- Balance Scales -->
+            <line x1="60" y1="36" x2="60" y2="48" stroke="#1d5b8a" stroke-width="1.8"/>
+            <line x1="45" y1="40" x2="75" y2="40" stroke="#1d5b8a" stroke-width="1.8"/>
+            <path d="M45,40 L41,50 L49,50 Z" fill="none" stroke="#1d5b8a" stroke-width="1.1"/>
+            <path d="M40.5,50 Q45,54 49.5,50 Z" fill="#1d5b8a"/>
+            <path d="M75,40 L71,50 L79,50 Z" fill="none" stroke="#1d5b8a" stroke-width="1.1"/>
+            <path d="M70.5,50 Q75,54 79.5,50 Z" fill="#1d5b8a"/>
+            <!-- Key at Bottom -->
+            <circle cx="48" cy="76" r="4.2" fill="none" stroke="#1d5b8a" stroke-width="1.8"/>
+            <line x1="52" y1="76" x2="73" y2="76" stroke="#1d5b8a" stroke-width="2"/>
+            <line x1="68" y1="76" x2="68" y2="80" stroke="#1d5b8a" stroke-width="1.6"/>
+            <line x1="72" y1="76" x2="72" y2="80" stroke="#1d5b8a" stroke-width="1.6"/>
+          </svg>
+          <span class="treasury-title">U.S. Department of the Treasury</span>
+        </a>
+
+        <a href="#top" class="td-logo" id="tdLogoLink" aria-label="TreasuryDirect">
+          <span class="td-logo-green">Treasury</span><span class="td-logo-navy">Direct</span><span class="td-logo-reg">&reg;</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="main-nav-inner">
+        <div class="nav-item">
+          <button type="button" class="nav-btn home-btn" id="navHomeIcon" title="TreasuryDirect Home" aria-label="Home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item">
+          <button type="button" class="nav-btn" id="navHomeText">TreasuryDirect Home</button>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item">
+          <button type="button" class="nav-btn" data-dropdown="ddAccount" aria-expanded="false">
+            <span>Account Information</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="ddAccount">
+            <button type="button" class="nav-dropdown-item" data-modal="individual-info">Individual Account Overview</button>
+            <button type="button" class="nav-dropdown-item" data-modal="eligibility-info">Eligibility Requirements</button>
+            <button type="button" class="nav-dropdown-item" data-modal="entity-info">Entity &amp; Trust Accounts</button>
+            <button type="button" class="nav-dropdown-item" data-modal="security-info">Account Security &amp; SSN Policy</button>
+          </div>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item">
+          <button type="button" class="nav-btn" data-dropdown="ddTools" aria-expanded="false">
+            <span>Tools &amp; Resources</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="ddTools">
+            <button type="button" class="nav-dropdown-item" data-modal="routing-checker">ABA Routing Number Checker</button>
+            <button type="button" class="nav-dropdown-item" data-modal="bond-calculator">Treasury Savings Estimator</button>
+            <button type="button" class="nav-dropdown-item" data-modal="securities-info">Treasury Securities Guide</button>
+          </div>
+        </div>
+        <div class="nav-sep"></div>
+        <div class="nav-item">
+          <button type="button" class="nav-btn" data-dropdown="ddHelp" aria-expanded="false">
+            <span>Help</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown" id="ddHelp">
+            <button type="button" class="nav-dropdown-item" data-modal="faq-info">Application FAQ</button>
+            <button type="button" class="nav-dropdown-item" data-modal="contact-info">Contact Customer Support</button>
+            <div class="nav-dropdown-divider"></div>
+            <button type="button" class="nav-dropdown-item" id="fillSampleBtn">Fill Sample Application Data</button>
+            <button type="button" class="nav-dropdown-item" id="clearAllNavBtn">Clear All Form Fields</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Form Content -->
+    <main class="main-content" id="top">
+      <h1 class="page-title">Individual Account Application</h1>
+      <p class="page-subtitle">Please complete the following information to open your TreasuryDirect account. All fields marked with an asterisk (*) are required.</p>
+
+      <div class="error-summary" id="errorSummary" role="alert">
+        <strong>Please correct the highlighted fields before submitting:</strong>
+        <span id="errorSummaryText"></span>
+      </div>
+
+      <form id="applicationForm" novalidate>
+        <!-- 1. Account Owner Information -->
+        <section class="form-section" aria-labelledby="sec1Header">
+          <div class="section-header" id="sec1Header">1. Account Owner Information</div>
+          <div class="section-body">
+            <div class="form-grid-2col">
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="firstName">First Name <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Enter your first name" autocomplete="given-name" required />
+                    <span class="field-error" id="err-firstName"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="middleName">Middle Name or Initial:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="middleName" name="middleName" class="form-input" placeholder="Enter middle name or initial (optional)" autocomplete="additional-name" />
+                    <span class="field-error" id="err-middleName"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="lastName">Last Name <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Enter your last name" autocomplete="family-name" required />
+                    <span class="field-error" id="err-lastName"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="ssn">Taxpayer Identification<br>Number (SSN) <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="ssn" name="ssn" class="form-input" placeholder="Enter 9-digit SSN" inputmode="numeric" maxlength="11" required />
+                    <span class="field-error" id="err-ssn"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="dob">Date of Birth <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <div class="input-with-icon">
+                      <input type="text" id="dob" name="dob" class="form-input has-icon" placeholder="MM/DD/YYYY" inputmode="numeric" maxlength="10" required />
+                      <input type="date" id="dobPicker" class="hidden-date-picker" tabindex="-1" aria-hidden="true" />
+                      <button type="button" class="calendar-trigger" data-picker="dobPicker" title="Choose Date of Birth" aria-label="Choose Date of Birth">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="16" y1="2" x2="16" y2="6"></line>
+                          <line x1="8" y1="2" x2="8" y2="6"></line>
+                          <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                      </button>
+                    </div>
+                    <span class="field-error" id="err-dob"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="idNumber">Driver's License/State ID<br>Number <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="idNumber" name="idNumber" class="form-input" placeholder="Enter ID number" maxlength="25" required />
+                    <span class="field-error" id="err-idNumber"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="issuingState">Issuing State <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <select id="issuingState" name="issuingState" class="form-select state-select" required>
+                      <option value="">Select State</option>
+                    </select>
+                    <span class="field-error" id="err-issuingState"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="expDate">Expiration Date <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <div class="input-with-icon">
+                      <input type="text" id="expDate" name="expDate" class="form-input has-icon" placeholder="MM/DD/YYYY" inputmode="numeric" maxlength="10" required />
+                      <input type="date" id="expDatePicker" class="hidden-date-picker" tabindex="-1" aria-hidden="true" />
+                      <button type="button" class="calendar-trigger" data-picker="expDatePicker" title="Choose Expiration Date" aria-label="Choose Expiration Date">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                          <line x1="16" y1="2" x2="16" y2="6"></line>
+                          <line x1="8" y1="2" x2="8" y2="6"></line>
+                          <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                      </button>
+                    </div>
+                    <span class="field-error" id="err-expDate"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Contact Information -->
+        <section class="form-section" aria-labelledby="sec2Header">
+          <div class="section-header" id="sec2Header">2. Contact Information</div>
+          <div class="section-body">
+            <div class="form-grid-2col">
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="streetAddress">Street Address <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="streetAddress" name="streetAddress" class="form-input" placeholder="Enter street address" autocomplete="street-address" required />
+                    <span class="field-error" id="err-streetAddress"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="city">City <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="city" name="city" class="form-input" placeholder="Enter city" autocomplete="address-level2" required />
+                    <span class="field-error" id="err-city"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="contactState">State <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <select id="contactState" name="contactState" class="form-select state-select" autocomplete="address-level1" required>
+                      <option value="">Select State</option>
+                    </select>
+                    <span class="field-error" id="err-contactState"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="zipCode">ZIP Code <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="zipCode" name="zipCode" class="form-input" placeholder="Enter ZIP Code" inputmode="numeric" maxlength="10" autocomplete="postal-code" required />
+                    <span class="field-error" id="err-zipCode"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="phone">Phone Number <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="(XXX) XXX-XXXX" inputmode="tel" maxlength="14" autocomplete="tel" required />
+                    <span class="field-error" id="err-phone"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="email">Email Address <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter email address" autocomplete="email" required />
+                    <span class="field-error" id="err-email"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="retypeEmail">Retype Email Address <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="email" id="retypeEmail" name="retypeEmail" class="form-input" placeholder="Re-enter email address" autocomplete="email" required />
+                    <span class="field-error" id="err-retypeEmail"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Bank Information -->
+        <section class="form-section" aria-labelledby="sec3Header">
+          <div class="section-header" id="sec3Header">3. Bank Information</div>
+          <div class="section-body">
+            <div class="form-grid-2col">
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="bankName">Bank Name <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="bankName" name="bankName" class="form-input" placeholder="Enter bank name" required />
+                    <span class="field-error" id="err-bankName"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="routingNumber">Routing Number <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="routingNumber" name="routingNumber" class="form-input" placeholder="Enter 9-digit routing number" inputmode="numeric" maxlength="9" required />
+                    <span class="field-error" id="err-routingNumber"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-col">
+                <div class="field-row">
+                  <label class="field-label" for="accountNumber">Account Number <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="accountNumber" name="accountNumber" class="form-input" placeholder="Enter account number" inputmode="numeric" maxlength="17" required />
+                    <span class="field-error" id="err-accountNumber"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="accountHolderNames">Name(s) on the Account <span class="req-star">*</span>:</label>
+                  <div class="field-control-wrap">
+                    <input type="text" id="accountHolderNames" name="accountHolderNames" class="form-input" placeholder="Enter name(s) on account" required />
+                    <span class="field-error" id="err-accountHolderNames"></span>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <span class="field-label">Account Type <span class="req-star">*</span>:</span>
+                  <div class="field-control-wrap">
+                    <div class="radio-group" role="radiogroup" aria-label="Account Type">
+                      <label class="radio-label">
+                        <input type="radio" name="accountType" value="Checking" checked />
+                        <span>Checking</span>
+                      </label>
+                      <label class="radio-label">
+                        <input type="radio" name="accountType" value="Savings" />
+                        <span>Savings</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Submission -->
+        <section class="form-section" aria-labelledby="sec4Header">
+          <div class="section-header" id="sec4Header">4. Submission</div>
+          <div class="section-body">
+            <div class="cert-box" id="certBox">
+              <div class="cert-info-icon" aria-hidden="true">i</div>
+              <div style="flex:1;">
+                <label class="cert-check-wrap" for="certifyCheck">
+                  <input type="checkbox" id="certifyCheck" name="certifyCheck" required />
+                  <span>I certify that the information provided is true and correct, and I understand that providing false information may result in the closure of my account and other penalties as allowed by law.</span>
+                </label>
+                <span class="field-error" id="err-certifyCheck" style="margin-left:25px;"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+          <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-note">
+          <span class="footer-info-dot" aria-hidden="true">i</span>
+          <span>Individual applications require qualifying U.S. person status, a U.S. address of record, and an eligible U.S. bank account.</span>
+        </div>
+        <div class="mockup-pill">Illustrative mockup &mdash; not the live website</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Reusable In-Page Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modalTitle">Information</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const US_STATES = [
+        ['AL', 'Alabama'], ['AK', 'Alaska'], ['AZ', 'Arizona'], ['AR', 'Arkansas'],
+        ['CA', 'California'], ['CO', 'Colorado'], ['CT', 'Connecticut'], ['DE', 'Delaware'],
+        ['DC', 'District of Columbia'], ['FL', 'Florida'], ['GA', 'Georgia'], ['HI', 'Hawaii'],
+        ['ID', 'Idaho'], ['IL', 'Illinois'], ['IN', 'Indiana'], ['IA', 'Iowa'],
+        ['KS', 'Kansas'], ['KY', 'Kentucky'], ['LA', 'Louisiana'], ['ME', 'Maine'],
+        ['MD', 'Maryland'], ['MA', 'Massachusetts'], ['MI', 'Michigan'], ['MN', 'Minnesota'],
+        ['MS', 'Mississippi'], ['MO', 'Missouri'], ['MT', 'Montana'], ['NE', 'Nebraska'],
+        ['NV', 'Nevada'], ['NH', 'New Hampshire'], ['NJ', 'New Jersey'], ['NM', 'New Mexico'],
+        ['NY', 'New York'], ['NC', 'North Carolina'], ['ND', 'North Dakota'], ['OH', 'Ohio'],
+        ['OK', 'Oklahoma'], ['OR', 'Oregon'], ['PA', 'Pennsylvania'], ['PR', 'Puerto Rico'],
+        ['RI', 'Rhode Island'], ['SC', 'South Carolina'], ['SD', 'South Dakota'], ['TN', 'Tennessee'],
+        ['TX', 'Texas'], ['UT', 'Utah'], ['VT', 'Vermont'], ['VA', 'Virginia'],
+        ['WA', 'Washington'], ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming']
+      ];
+
+      // Populate state dropdowns
+      document.querySelectorAll('.state-select').forEach((sel) => {
+        US_STATES.forEach(([abbr, name]) => {
+          const opt = document.createElement('option');
+          opt.value = abbr;
+          opt.textContent = `${name} (${abbr})`;
+          sel.appendChild(opt);
+        });
+      });
+
+      const form = document.getElementById('applicationForm');
+      const errorSummary = document.getElementById('errorSummary');
+      const errorSummaryText = document.getElementById('errorSummaryText');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // Top Gov Banner toggle
+      const govHowBtn = document.getElementById('govHowBtn');
+      const govDrawer = document.getElementById('govDrawer');
+      govHowBtn.addEventListener('click', () => {
+        const expanded = govHowBtn.getAttribute('aria-expanded') === 'true';
+        govHowBtn.setAttribute('aria-expanded', String(!expanded));
+        govDrawer.classList.toggle('open', !expanded);
+      });
+
+      // Nav Dropdowns
+      const dropdownButtons = document.querySelectorAll('.nav-btn[data-dropdown]');
+      function closeAllDropdowns() {
+        dropdownButtons.forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+          const dd = document.getElementById(btn.dataset.dropdown);
+          if (dd) dd.classList.remove('open');
+        });
+      }
+
+      dropdownButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = btn.dataset.dropdown;
+          const dd = document.getElementById(targetId);
+          const isOpen = dd.classList.contains('open');
+          closeAllDropdowns();
+          if (!isOpen) {
+            dd.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-item')) {
+          closeAllDropdowns();
+        }
+      });
+
+      // Home links
+      function goHome(e) {
+        if (e) e.preventDefault();
+        closeAllDropdowns();
+        closeModal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Returned to Individual Account Application');
+      }
+      document.getElementById('navHomeIcon').addEventListener('click', goHome);
+      document.getElementById('navHomeText').addEventListener('click', goHome);
+      document.getElementById('brandHomeLink').addEventListener('click', goHome);
+      document.getElementById('tdLogoLink').addEventListener('click', goHome);
+
+      // Modal management
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalFooter = document.getElementById('modalFooter');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openModal(title, bodyHtml, footerButtons) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHtml;
+        modalFooter.innerHTML = '';
+        (footerButtons || [{ label: 'Close', className: 'btn-submit', onClick: closeModal }]).forEach((btnCfg) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = btnCfg.className || 'btn-cancel';
+          b.textContent = btnCfg.label;
+          b.addEventListener('click', btnCfg.onClick);
+          modalFooter.appendChild(b);
+        });
+        modalBackdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllDropdowns();
+          closeModal();
+        }
+      });
+
+      // Input Formatters
+      const ssnInput = document.getElementById('ssn');
+      ssnInput.addEventListener('input', () => {
+        const digits = ssnInput.value.replace(/\D/g, '').slice(0, 9);
+        if (digits.length > 5) {
+          ssnInput.value = `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
+        } else if (digits.length > 3) {
+          ssnInput.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+        } else {
+          ssnInput.value = digits;
+        }
+      });
+
+      function attachDateFormatter(textId, pickerId) {
+        const textEl = document.getElementById(textId);
+        const pickerEl = document.getElementById(pickerId);
+
+        textEl.addEventListener('input', () => {
+          const digits = textEl.value.replace(/\D/g, '').slice(0, 8);
+          if (digits.length > 4) {
+            textEl.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+          } else if (digits.length > 2) {
+            textEl.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+          } else {
+            textEl.value = digits;
+          }
+        });
+
+        pickerEl.addEventListener('change', () => {
+          if (pickerEl.value) {
+            const [y, m, d] = pickerEl.value.split('-');
+            textEl.value = `${m}/${d}/${y}`;
+            validateField(textEl);
+          }
+        });
+      }
+
+      attachDateFormatter('dob', 'dobPicker');
+      attachDateFormatter('expDate', 'expDatePicker');
+
+      document.querySelectorAll('.calendar-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picker = document.getElementById(btn.dataset.picker);
+          const textId = btn.dataset.picker === 'dobPicker' ? 'dob' : 'expDate';
+          const textEl = document.getElementById(textId);
+          // Sync existing valid MM/DD/YYYY into picker
+          const m = textEl.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+          if (m) {
+            picker.value = `${m[3]}-${m[1]}-${m[2]}`;
+          }
+          if (typeof picker.showPicker === 'function') {
+            try {
+              picker.showPicker();
+            } catch (err) {
+              picker.focus();
+              picker.click();
+            }
+          } else {
+            picker.focus();
+            picker.click();
+          }
+        });
+      });
+
+      const zipInput = document.getElementById('zipCode');
+      zipInput.addEventListener('input', () => {
+        const digits = zipInput.value.replace(/\D/g, '').slice(0, 9);
+        if (digits.length > 5) {
+          zipInput.value = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+        } else {
+          zipInput.value = digits;
+        }
+      });
+
+      const phoneInput = document.getElementById('phone');
+      phoneInput.addEventListener('input', () => {
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        if (digits.length > 6) {
+          phoneInput.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+        } else if (digits.length > 3) {
+          phoneInput.value = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+        } else if (digits.length > 0) {
+          phoneInput.value = `(${digits}`;
+        } else {
+          phoneInput.value = '';
+        }
+      });
+
+      const routingInput = document.getElementById('routingNumber');
+      routingInput.addEventListener('input', () => {
+        routingInput.value = routingInput.value.replace(/\D/g, '').slice(0, 9);
+      });
+
+      const accountInput = document.getElementById('accountNumber');
+      accountInput.addEventListener('input', () => {
+        accountInput.value = accountInput.value.replace(/\D/g, '').slice(0, 17);
+      });
+
+      // Validation Helpers
+      function parseMMDDYYYY(str) {
+        const match = str.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!match) return null;
+        const month = parseInt(match[1], 10);
+        const day = parseInt(match[2], 10);
+        const year = parseInt(match[3], 10);
+        if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) return null;
+        const dt = new Date(year, month - 1, day);
+        if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return null;
+        return dt;
+      }
+
+      function isValidABA(routing) {
+        if (!/^\d{9}$/.test(routing)) return false;
+        const d = routing.split('').map(Number);
+        const checksum = 3 * (d[0] + d[3] + d[6]) + 7 * (d[1] + d[4] + d[7]) + (d[2] + d[5] + d[8]);
+        return checksum % 10 === 0;
+      }
+
+      function setFieldError(id, msg) {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById(`err-${id}`);
+        if (id === 'certifyCheck') {
+          const box = document.getElementById('certBox');
+          box.classList.toggle('invalid', Boolean(msg));
+        } else if (el) {
+          el.classList.toggle('invalid', Boolean(msg));
+        }
+        if (errEl) {
+          errEl.textContent = msg || '';
+          errEl.classList.toggle('visible', Boolean(msg));
+        }
+      }
+
+      const FIELD_LABELS = {
+        firstName: 'First Name',
+        lastName: 'Last Name',
+        ssn: 'Taxpayer Identification Number (SSN)',
+        dob: 'Date of Birth',
+        idNumber: "Driver's License/State ID Number",
+        issuingState: 'Issuing State',
+        expDate: 'Expiration Date',
+        streetAddress: 'Street Address',
+        city: 'City',
+        contactState: 'State',
+        zipCode: 'ZIP Code',
+        phone: 'Phone Number',
+        email: 'Email Address',
+        retypeEmail: 'Retype Email Address',
+        bankName: 'Bank Name',
+        routingNumber: 'Routing Number',
+        accountNumber: 'Account Number',
+        accountHolderNames: 'Name(s) on the Account',
+        certifyCheck: 'Certification Checkbox'
+      };
+
+      function validateField(el) {
+        const id = el.id;
+        const val = el.type === 'checkbox' ? el.checked : el.value.trim();
+        let error = '';
+
+        switch (id) {
+          case 'firstName':
+            if (!val) error = 'First name is required.';
+            break;
+          case 'lastName':
+            if (!val) error = 'Last name is required.';
+            break;
+          case 'ssn': {
+            const digits = val.replace(/\D/g, '');
+            if (!digits) {
+              error = '9-digit SSN is required.';
+            } else if (digits.length !== 9) {
+              error = 'Enter a complete 9-digit SSN (XXX-XX-XXXX).';
+            } else {
+              const area = digits.slice(0, 3);
+              const group = digits.slice(3, 5);
+              const serial = digits.slice(5, 9);
+              if (area === '000' || area === '666' || parseInt(area, 10) >= 900 || group === '00' || serial === '0000') {
+                error = 'Enter a valid 9-digit SSN.';
+              }
+            }
+            break;
+          }
+          case 'dob': {
+            if (!val) {
+              error = 'Date of birth is required.';
+            } else {
+              const dt = parseMMDDYYYY(val);
+              if (!dt) {
+                error = 'Enter a valid date as MM/DD/YYYY.';
+              } else {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (dt > today) {
+                  error = 'Date of birth cannot be in the future.';
+                } else {
+                  let age = today.getFullYear() - dt.getFullYear();
+                  const mDiff = today.getMonth() - dt.getMonth();
+                  if (mDiff < 0 || (mDiff === 0 && today.getDate() < dt.getDate())) age--;
+                  if (age < 18) error = 'Applicant must be at least 18 years old.';
+                }
+              }
+            }
+            break;
+          }
+          case 'idNumber':
+            if (!val) error = "Driver's License or State ID number is required.";
+            else if (val.length < 4) error = 'Enter a valid ID number (at least 4 characters).';
+            break;
+          case 'issuingState':
+            if (!val) error = 'Please select an issuing state.';
+            break;
+          case 'expDate': {
+            if (!val) {
+              error = 'Expiration date is required.';
+            } else {
+              const dt = parseMMDDYYYY(val);
+              if (!dt) {
+                error = 'Enter a valid date as MM/DD/YYYY.';
+              } else {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (dt < today) error = 'ID expiration date must not be expired.';
+              }
+            }
+            break;
+          }
+          case 'streetAddress':
+            if (!val) error = 'Street address is required.';
+            break;
+          case 'city':
+            if (!val) error = 'City is required.';
+            break;
+          case 'contactState':
+            if (!val) error = 'Please select a state.';
+            break;
+          case 'zipCode':
+            if (!val) error = 'ZIP Code is required.';
+            else if (!/^\d{5}(-\d{4})?$/.test(val)) error = 'Enter a 5-digit or 9-digit ZIP Code.';
+            break;
+          case 'phone': {
+            const digits = val.replace(/\D/g, '');
+            if (!digits) error = 'Phone number is required.';
+            else if (digits.length !== 10) error = 'Enter a 10-digit phone number.';
+            break;
+          }
+          case 'email':
+            if (!val) error = 'Email address is required.';
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) error = 'Enter a valid email address.';
+            break;
+          case 'retypeEmail': {
+            const primaryEmail = document.getElementById('email').value.trim();
+            if (!val) error = 'Please re-enter your email address.';
+            else if (val.toLowerCase() !== primaryEmail.toLowerCase()) error = 'Email addresses do not match.';
+            break;
+          }
+          case 'bankName':
+            if (!val) error = 'Bank name is required.';
+            break;
+          case 'routingNumber':
+            if (!val) error = '9-digit routing number is required.';
+            else if (!/^\d{9}$/.test(val)) error = 'Routing number must be exactly 9 digits.';
+            else if (!isValidABA(val)) error = 'Invalid ABA routing number checksum.';
+            break;
+          case 'accountNumber':
+            if (!val) error = 'Account number is required.';
+            else if (!/^\d{4,17}$/.test(val)) error = 'Enter a valid account number (4–17 digits).';
+            break;
+          case 'accountHolderNames':
+            if (!val) error = 'Name(s) on the account is required.';
+            break;
+          case 'certifyCheck':
+            if (!val) error = 'You must certify the information above before submitting.';
+            break;
+        }
+
+        setFieldError(id, error);
+        return error;
+      }
+
+      // Validate on blur after interaction, and clear error as user fixes it
+      const validatedIds = Object.keys(FIELD_LABELS);
+      validatedIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const eventName = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'blur';
+        el.addEventListener(eventName, () => validateField(el));
+        if (el.tagName === 'INPUT' && el.type !== 'checkbox') {
+          el.addEventListener('input', () => {
+            if (el.classList.contains('invalid')) validateField(el);
+          });
+        }
+      });
+
+      // Re-check retypeEmail when email changes if retypeEmail already has text
+      document.getElementById('email').addEventListener('input', () => {
+        const retype = document.getElementById('retypeEmail');
+        if (retype.value.trim()) validateField(retype);
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function resetAllFields() {
+        form.reset();
+        validatedIds.forEach((id) => setFieldError(id, ''));
+        errorSummary.classList.remove('visible');
+        errorSummaryText.textContent = '';
+      }
+
+      // Form Submit
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const invalidFields = [];
+        let firstInvalidEl = null;
+
+        validatedIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const err = validateField(el);
+          if (err) {
+            invalidFields.push(FIELD_LABELS[id]);
+            if (!firstInvalidEl) firstInvalidEl = el;
+          }
+        });
+
+        if (invalidFields.length > 0) {
+          errorSummaryText.textContent = invalidFields.join(', ');
+          errorSummary.classList.add('visible');
+          if (firstInvalidEl) {
+            firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstInvalidEl.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        errorSummary.classList.remove('visible');
+
+        window.location.href = 'page-4.html';
+      });
+
+      // Cancel Button
+      document.getElementById('cancelBtn').addEventListener('click', () => {
+        const hasInput = Array.from(form.elements).some((el) => {
+          if (el.type === 'radio' || el.type === 'submit' || el.type === 'button') return false;
+          if (el.type === 'checkbox') return el.checked;
+          return el.value.trim() !== '';
+        });
+
+        if (!hasInput) {
+          showToast('Form is already empty');
+          return;
+        }
+
+        openModal(
+          'Cancel Application',
+          '<p style="margin:0;">Are you sure you want to cancel and clear all information entered in this application?</p>',
+          [
+            { label: 'Keep Editing', className: 'btn-cancel', onClick: closeModal },
+            {
+              label: 'Clear Form',
+              className: 'btn-submit',
+              onClick: () => {
+                resetAllFields();
+                closeModal();
+                showToast('Application form cleared');
+              }
+            }
+          ]
+        );
+      });
+
+      // Help -> Fill Sample Data & Clear All
+      document.getElementById('fillSampleBtn').addEventListener('click', () => {
+        closeAllDropdowns();
+        document.getElementById('firstName').value = 'Jordan';
+        document.getElementById('middleName').value = 'M';
+        document.getElementById('lastName').value = 'Carter';
+        document.getElementById('ssn').value = '123-45-6789';
+        document.getElementById('dob').value = '05/14/1988';
+        document.getElementById('idNumber').value = 'D48291044';
+        document.getElementById('issuingState').value = 'VA';
+        document.getElementById('expDate').value = '08/31/2029';
+        document.getElementById('streetAddress').value = '1420 Constitution Ave NW';
+        document.getElementById('city').value = 'Arlington';
+        document.getElementById('contactState').value = 'VA';
+        document.getElementById('zipCode').value = '22201';
+        document.getElementById('phone').value = '(703) 555-0194';
+        document.getElementById('email').value = 'jordan.carter@example.com';
+        document.getElementById('retypeEmail').value = 'jordan.carter@example.com';
+        document.getElementById('bankName').value = 'First National Treasury Bank';
+        document.getElementById('routingNumber').value = '021000021';
+        document.getElementById('accountNumber').value = '8840192837';
+        document.getElementById('accountHolderNames').value = 'Jordan M Carter';
+        form.querySelector('input[name="accountType"][value="Checking"]').checked = true;
+        document.getElementById('certifyCheck').checked = true;
+
+        validatedIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) validateField(el);
+        });
+        errorSummary.classList.remove('visible');
+        showToast('Sample application data filled');
+      });
+
+      document.getElementById('clearAllNavBtn').addEventListener('click', () => {
+        closeAllDropdowns();
+        resetAllFields();
+        showToast('All form fields cleared');
+      });
+
+      // Nav Dropdown Modal Content
+      const MODAL_CONTENT = {
+        'individual-info': {
+          title: 'Individual Account Overview',
+          body: `<p style="margin-top:0;">A TreasuryDirect Individual Account lets a single adult U.S. person purchase, hold, and redeem electronic U.S. Treasury securities directly from the U.S. Department of the Treasury.</p>
+                 <ul style="padding-left:18px; margin-bottom:0;">
+                   <li>Purchase Treasury Bills, Notes, Bonds, TIPS, FRNs, and Series EE / Series I Savings Bonds.</li>
+                   <li>Manage reinvestments, bank links, and tax statements (1099-INT) online.</li>
+                   <li>No account maintenance or purchase fees.</li>
+                 </ul>`
+        },
+        'eligibility-info': {
+          title: 'Eligibility Requirements',
+          body: `<p style="margin-top:0;">To open an Individual TreasuryDirect account, an applicant must meet all of the following requirements:</p>
+                 <ul style="padding-left:18px; margin-bottom:0;">
+                   <li>Be at least <strong>18 years of age</strong> and legally competent.</li>
+                   <li>Have a valid <strong>Social Security Number (SSN)</strong>.</li>
+                   <li>Maintain a <strong>United States address of record</strong>.</li>
+                   <li>Hold an eligible <strong>U.S. checking or savings account</strong> with an ABA routing number.</li>
+                   <li>Provide a valid government-issued photo ID and active email address.</li>
+                 </ul>`
+        },
+        'entity-info': {
+          title: 'Entity & Trust Accounts',
+          body: `<p style="margin-top:0;">In addition to Individual accounts, TreasuryDirect supports Entity accounts for organizations and fiduciaries, including:</p>
+                 <ul style="padding-left:18px; margin-bottom:0;">
+                   <li>Trusts and Estates</li>
+                   <li>Corporations, LLCs, and Partnerships</li>
+                   <li>Sole Proprietorships</li>
+                 </ul>
+                 <p style="margin-bottom:0; margin-top:10px;">Entity accounts require an Employer Identification Number (EIN) or authorized Account Manager credentials rather than an Individual application.</p>`
+        },
+        'security-info': {
+          title: 'Account Security & SSN Policy',
+          body: `<p style="margin-top:0;">Your Taxpayer Identification Number (SSN) and banking details are required for tax reporting (IRS Form 1099-INT) and ACH verification.</p>
+                 <p style="margin-bottom:0;">In this illustrative mockup, all validation runs locally in your browser—no personal information is saved or sent over the network.</p>`
+        },
+        'securities-info': {
+          title: 'Treasury Securities Guide',
+          body: `<p style="margin-top:0;">Common securities available in a TreasuryDirect account:</p>
+                 <ul style="padding-left:18px; margin-bottom:0;">
+                   <li><strong>Treasury Bills (T-Bills):</strong> Short-term maturities from 4 to 52 weeks.</li>
+                   <li><strong>Treasury Notes (T-Notes):</strong> Fixed-rate maturities of 2, 3, 5, 7, or 10 years.</li>
+                   <li><strong>Treasury Bonds:</strong> Long-term fixed-rate maturities of 20 or 30 years.</li>
+                   <li><strong>Series I &amp; EE Savings Bonds:</strong> Non-marketable savings bonds with inflation-indexed or fixed rates.</li>
+                 </ul>`
+        },
+        'faq-info': {
+          title: 'Application FAQ',
+          body: `<p style="margin-top:0;"><strong>Why is my routing number rejected?</strong><br>U.S. bank routing numbers are 9 digits and must pass the standard ABA check-digit formula. You can test a routing number under <em>Tools &amp; Resources &rarr; ABA Routing Number Checker</em>.</p>
+                 <p style="margin-bottom:0;"><strong>Can I use a savings account?</strong><br>Yes—select <strong>Savings</strong> under Account Type in Section 3, and verify your bank allows ACH debits and credits on that account.</p>`
+        },
+        'contact-info': {
+          title: 'Contact Customer Support',
+          body: `<p style="margin-top:0;">For official TreasuryDirect support on the live government service, visit <strong>treasurydirect.gov</strong>.</p>
+                 <p style="margin-bottom:0;">Need to test this mockup quickly? Open <strong>Help &rarr; Fill Sample Application Data</strong> in the navigation bar to populate valid sample values and test validation and submission.</p>`
+        }
+      };
+
+      document.querySelectorAll('.nav-dropdown-item[data-modal]').forEach((item) => {
+        item.addEventListener('click', () => {
+          closeAllDropdowns();
+          const key = item.dataset.modal;
+          if (key === 'routing-checker') {
+            openRoutingCheckerModal();
+            return;
+          }
+          if (key === 'bond-calculator') {
+            openBondCalculatorModal();
+            return;
+          }
+          const cfg = MODAL_CONTENT[key];
+          if (cfg) openModal(cfg.title, cfg.body);
+        });
+      });
+
+      function openRoutingCheckerModal() {
+        const html = `
+          <p style="margin-top:0;">Enter any 9-digit U.S. ABA routing number to verify its check-digit validity:</p>
+          <div class="tool-box">
+            <div class="tool-row">
+              <input type="text" id="toolRoutingInput" class="form-input" style="max-width:220px;" placeholder="e.g., 021000021" maxlength="9" inputmode="numeric" />
+              <button type="button" id="toolRoutingCheckBtn" class="btn-submit" style="padding:5px 16px; font-size:13px;">Verify</button>
+              <button type="button" id="toolRoutingUseBtn" class="btn-cancel" style="padding:5px 12px; font-size:13px; display:none;">Use in Form</button>
+            </div>
+            <div id="toolRoutingResult" style="font-size:13px; margin-top:6px;"></div>
+          </div>
+        `;
+        openModal('ABA Routing Number Checker', html);
+        const inp = document.getElementById('toolRoutingInput');
+        const res = document.getElementById('toolRoutingResult');
+        const useBtn = document.getElementById('toolRoutingUseBtn');
+        inp.value = document.getElementById('routingNumber').value;
+
+        function check() {
+          const v = inp.value.replace(/\D/g, '');
+          inp.value = v;
+          if (v.length !== 9) {
+            res.innerHTML = '<span style="color:#c92a2a;">Please enter exactly 9 digits.</span>';
+            useBtn.style.display = 'none';
+            return;
+          }
+          if (isValidABA(v)) {
+            res.innerHTML = `<span style="color:#1b5e20; font-weight:600;">&#10003; ${v} passes the ABA routing checksum.</span>`;
+            useBtn.style.display = 'inline-block';
+          } else {
+            res.innerHTML = `<span style="color:#c92a2a; font-weight:600;">&#10007; ${v} does not pass the ABA routing checksum.</span>`;
+            useBtn.style.display = 'none';
+          }
+        }
+
+        document.getElementById('toolRoutingCheckBtn').addEventListener('click', check);
+        useBtn.addEventListener('click', () => {
+          document.getElementById('routingNumber').value = inp.value;
+          validateField(document.getElementById('routingNumber'));
+          closeModal();
+          showToast('Routing number applied to form');
+        });
+      }
+
+      function openBondCalculatorModal() {
+        const html = `
+          <p style="margin-top:0;">Estimate compounded growth for a Treasury purchase:</p>
+          <div class="tool-box">
+            <div class="tool-row">
+              <label style="min-width:130px;">Principal ($):</label>
+              <input type="number" id="calcPrincipal" class="form-input" style="max-width:160px;" value="1000" min="25" step="25" />
+            </div>
+            <div class="tool-row">
+              <label style="min-width:130px;">Annual Yield (%):</label>
+              <input type="number" id="calcRate" class="form-input" style="max-width:160px;" value="4.25" min="0" max="20" step="0.05" />
+            </div>
+            <div class="tool-row">
+              <label style="min-width:130px;">Term (Years):</label>
+              <input type="number" id="calcYears" class="form-input" style="max-width:160px;" value="5" min="1" max="30" step="1" />
+            </div>
+            <div id="calcOutput" style="margin-top:10px; font-weight:600; color:#0b2d56;"></div>
+          </div>
+        `;
+        openModal('Treasury Savings Estimator', html);
+        const pEl = document.getElementById('calcPrincipal');
+        const rEl = document.getElementById('calcRate');
+        const yEl = document.getElementById('calcYears');
+        const out = document.getElementById('calcOutput');
+
+        function recalc() {
+          const p = Math.max(0, parseFloat(pEl.value) || 0);
+          const r = Math.max(0, parseFloat(rEl.value) || 0) / 100;
+          const y = Math.max(1, parseInt(yEl.value, 10) || 1);
+          // Semiannual compounding typical of Treasury notes/bonds
+          const fv = p * Math.pow(1 + r / 2, 2 * y);
+          const interest = fv - p;
+          out.textContent = `Estimated Value after ${y} yr${y > 1 ? 's' : ''}: $${fv.toFixed(2)} (Interest: $${interest.toFixed(2)})`;
+        }
+
+        [pEl, rEl, yEl].forEach((el) => el.addEventListener('input', recalc));
+        recalc();
+      }
+    })();
+  </script>
+</body>
+</html>
