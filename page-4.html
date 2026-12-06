@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TreasuryDirect - Account Summary</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #222222;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    a {
+      color: #1d4f91;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    a:hover {
+      color: #e87722;
+    }
+
+    .page-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 4px 10px 6px 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      padding-top: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo-treasury {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: #74b743;
+    }
+    .logo-direct {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: #2458b8;
+    }
+    .logo-reg {
+      font-size: 10px;
+      color: #2458b8;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .utility-buttons {
+      display: flex;
+      gap: 4px;
+    }
+    .btn-help {
+      background: linear-gradient(to bottom, #84c441, #69a82d);
+      color: #ffffff;
+      border: 1px solid #5b9624;
+      padding: 2px 14px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+      border-radius: 0 0 2px 2px;
+    }
+    .btn-help:hover {
+      background: linear-gradient(to bottom, #74b435, #5a9424);
+    }
+    .btn-logoff {
+      background: linear-gradient(to bottom, #f79433, #e06d10);
+      color: #ffffff;
+      border: 1px solid #c95d0a;
+      padding: 2px 14px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+      border-radius: 0 0 2px 2px;
+    }
+    .btn-logoff:hover {
+      background: linear-gradient(to bottom, #e88322, #c95d0a);
+    }
+    .utility-links {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+    }
+
+    /* Orange Divider & Main Nav */
+    .orange-rule {
+      height: 2px;
+      background-color: #f58220;
+      width: 100%;
+    }
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px 6px 0 6px;
+      background: #ffffff;
+    }
+    .nav-tab {
+      background: linear-gradient(to bottom, #3b6fd1 0%, #2453ad 55%, #1c4496 100%);
+      color: #ffffff;
+      border: 1px solid #183a82;
+      border-bottom: none;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: bold;
+      font-family: Verdana, Arial, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .nav-tab:hover {
+      background: linear-gradient(to bottom, #4b7ee0 0%, #2d5ec0 100%);
+    }
+    .nav-tab.active {
+      background: linear-gradient(to bottom, #f7963b 0%, #eb7a18 55%, #d9690b 100%);
+      border-color: #c75d06;
+    }
+
+    /* Main Content Container */
+    .main-content {
+      padding: 12px 12px 24px 12px;
+      flex: 1;
+    }
+
+    .welcome-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .welcome-title {
+      color: #f58220;
+      font-size: 18px;
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+    }
+    .account-number-display {
+      font-size: 11px;
+      font-weight: bold;
+      color: #000000;
+    }
+    .last-login {
+      font-size: 11px;
+      color: #333333;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: bold;
+      color: #1d4f91;
+      margin: 0 0 8px 0;
+    }
+
+    /* Important Message Box */
+    .important-box {
+      border: 1px solid #8c8c8c;
+      background-color: #f5f5f5;
+      padding: 7px 10px 9px 10px;
+      margin-bottom: 12px;
+    }
+    .important-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #1d4f91;
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .important-text {
+      font-size: 11px;
+      color: #222222;
+      margin: 0;
+      padding-left: 16px;
+      line-height: 1.42;
+    }
+
+    /* Two Column Summary Layout */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inbox-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+    .inbox-count {
+      color: #e87722;
+      font-weight: bold;
+    }
+
+    /* Totals list */
+    .totals-list {
+      width: 100%;
+      max-width: 390px;
+      margin-bottom: 22px;
+      border-collapse: collapse;
+    }
+    .totals-list td {
+      padding: 3px 4px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #111111;
+      vertical-align: top;
+    }
+    .totals-label {
+      text-align: right;
+      width: 74%;
+      padding-right: 8px;
+    }
+    .totals-value {
+      text-align: right;
+      width: 26%;
+      color: #1d4f91;
+    }
+
+    .section-heading-blue {
+      color: #1d4f91;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+    }
+    .section-heading-orange {
+      color: #f58220;
+      font-size: 12.5px;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+    }
+
+    /* Classic Blue Header Table */
+    .td-table {
+      width: 100%;
+      max-width: 360px;
+      border-collapse: collapse;
+      border: 1px solid #c5c5c5;
+      font-size: 11px;
+    }
+    .td-table-wide {
+      max-width: 100%;
+    }
+    .td-table th {
+      background: linear-gradient(to bottom, #3b6fd1 0%, #2453ad 60%, #1c4496 100%);
+      color: #ffffff;
+      font-weight: bold;
+      padding: 5px 8px;
+      text-align: left;
+      border-bottom: 1px solid #183a82;
+    }
+    .td-table th.num,
+    .td-table td.num {
+      text-align: right;
+    }
+    .td-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #e0e0e0;
+      background-color: #ffffff;
+    }
+    .td-table tr:nth-child(even) td {
+      background-color: #f4f6fa;
+    }
+    .td-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Info Direct Box */
+    .info-direct-box {
+      position: relative;
+      border: 1px solid #b5b5b5;
+      background-color: #ffffff;
+      padding: 10px 14px 12px 12px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+    .info-direct-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .info-direct-content {
+      position: relative;
+      z-index: 1;
+      max-width: 225px;
+      font-size: 11px;
+      color: #222222;
+      line-height: 1.38;
+    }
+    .info-direct-title {
+      color: #e87722;
+      font-size: 20px;
+      font-weight: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0 0 8px 0;
+    }
+    .info-direct-content p {
+      margin: 0 0 10px 0;
+    }
+
+    /* Interactive Sub-views */
+    .panel-card {
+      border: 1px solid #b5b5b5;
+      background: #ffffff;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .panel-header {
+      background: linear-gradient(to bottom, #3b6fd1 0%, #2453ad 100%);
+      color: #ffffff;
+      font-weight: bold;
+      padding: 6px 10px;
+      margin: -14px -14px 12px -14px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .form-group label {
+      font-weight: bold;
+      font-size: 11px;
+      color: #1d4f91;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11.5px;
+      padding: 5px 6px;
+      border: 1px solid #999999;
+      background: #ffffff;
+    }
+    .btn-primary {
+      background: linear-gradient(to bottom, #f7963b 0%, #eb7a18 100%);
+      color: #ffffff;
+      border: 1px solid #c75d06;
+      padding: 5px 14px;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to bottom, #e88322 0%, #d46509 100%);
+    }
+    .btn-secondary {
+      background: linear-gradient(to bottom, #3b6fd1 0%, #2453ad 100%);
+      color: #ffffff;
+      border: 1px solid #183a82;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+    }
+    .btn-secondary:hover {
+      background: linear-gradient(to bottom, #4b7ee0 0%, #2d5ec0 100%);
+    }
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 10.5px;
+    }
+    .btn-green {
+      background: linear-gradient(to bottom, #84c441, #69a82d);
+      color: #ffffff;
+      border: 1px solid #5b9624;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+    }
+
+    .status-banner {
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      border: 1px solid #5b9624;
+      background-color: #eef7e6;
+      color: #264d09;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-banner.error {
+      border-color: #c9302c;
+      background-color: #fdf0ef;
+      color: #8a1f1c;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .action-tile {
+      border: 1px solid #c5c5c5;
+      background: #f8f9fc;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .action-tile h4 {
+      margin: 0;
+      color: #1d4f91;
+      font-size: 12.5px;
+    }
+    .action-tile p {
+      margin: 0;
+      font-size: 11px;
+      color: #444444;
+    }
+
+    /* Inbox split layout */
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .inbox-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .msg-list {
+      border: 1px solid #c5c5c5;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .msg-item {
+      padding: 7px 9px;
+      border-bottom: 1px solid #e5e5e5;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .msg-item:hover {
+      background: #f0f4fb;
+    }
+    .msg-item.selected {
+      background: #e3ebf9;
+      border-left: 3px solid #2453ad;
+    }
+    .msg-item.unread {
+      font-weight: bold;
+      background: #fffaf4;
+    }
+    .msg-reader {
+      border: 1px solid #c5c5c5;
+      padding: 12px;
+      background: #ffffff;
+      min-height: 220px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border: 2px solid #2453ad;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      background: linear-gradient(to bottom, #3b6fd1 0%, #2453ad 100%);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-close {
+      background: #f58220;
+      color: #ffffff;
+      border: 1px solid #c75d06;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 1px 7px;
+      font-size: 11px;
+    }
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    /* Logged off screen */
+    .logoff-screen {
+      border: 1px solid #8c8c8c;
+      background: #f5f5f5;
+      padding: 24px;
+      margin: 24px auto;
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      border-radius: 2px;
+    }
+    .badge-orange {
+      background: #fff0e0;
+      color: #c75d06;
+      border: 1px solid #f58220;
+    }
+    .badge-blue {
+      background: #e8effc;
+      color: #1d4f91;
+      border: 1px solid #2453ad;
+    }
+    .badge-green {
+      background: #eef7e6;
+      color: #3a6e11;
+      border: 1px solid #74b743;
+    }
+
+    .footer-bar {
+      border-top: 1px solid #dcdcdc;
+      padding: 8px 12px;
+      font-size: 10px;
+      color: #666666;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper" id="app">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="logo-area" id="logoHome" title="Return to My Account">
+        <span class="logo-treasury">Treasury</span><span class="logo-direct">Direct</span><span class="logo-reg">®</span>
+      </div>
+      <div class="header-right">
+        <div class="utility-buttons">
+          <button type="button" class="btn-help" id="btnHelp">Help</button>
+          <button type="button" class="btn-logoff" id="btnLogoff">Logoff</button>
+        </div>
+        <div class="utility-links">
+          <a id="linkHowDoI">How do I...?</a>
+          <a id="linkWhatsNew">What's New</a>
+          <a id="linkContactUs">Contact Us</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="orange-rule"></div>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="main-nav" id="mainNav" aria-label="Account Navigation">
+      <button type="button" class="nav-tab active" data-tab="my-account">My Account</button>
+      <button type="button" class="nav-tab" data-tab="buy-direct">BuyDirect®</button>
+      <button type="button" class="nav-tab" data-tab="current-holdings">Current Holdings</button>
+      <button type="button" class="nav-tab" data-tab="manage-direct">ManageDirect®</button>
+      <button type="button" class="nav-tab" data-tab="account-info">Account Info</button>
+      <button type="button" class="nav-tab" data-tab="history">History</button>
+      <button type="button" class="nav-tab" data-tab="investor-inbox">Investor InBox</button>
+      <button type="button" class="nav-tab" data-tab="gift-box">Gift Box</button>
+    </nav>
+
+    <!-- Dynamic Main Content -->
+    <main class="main-content" id="mainContent"></main>
+
+    <!-- Subtle Classic Footer -->
+    <footer class="footer-bar">
+      <span>U.S. Department of the Treasury | Bureau of the Fiscal Service</span>
+      <span><a id="footerPrivacy">Privacy &amp; Security</a> | <a id="footerTerms">Terms &amp; Conditions</a></span>
+    </footer>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modalTitle">Information</span>
+        <button type="button" class="modal-close" id="modalClose">X</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const initialMessages = [
+        {
+          id: 1,
+          date: "09-28-2022",
+          subject: "Series I Savings Bond Rate Notice - 9.62% Composite Rate",
+          from: "TreasuryDirect System",
+          unread: true,
+          body: "Series I Savings Bonds issued May through October 2022 earn an annualized composite interest rate of 9.62% for the first six months. Ensure your purchase confirmation e-mail is received by 11:59:59 p.m. ET on October 28."
+        },
+        {
+          id: 2,
+          date: "09-24-2022",
+          subject: "Important Notice: Updating Bank Information by Phone",
+          from: "TreasuryDirect Support",
+          unread: true,
+          body: "NEWS: You may be able to change your account's bank information by phone. To find out, call us at 844-284-2676. Or, if you prefer, you still can use FS Form 5512."
+        },
+        {
+          id: 3,
+          date: "09-15-2022",
+          subject: "Security Reminder: Use Navigation Buttons Provided on Each Page",
+          from: "TreasuryDirect Security",
+          unread: true,
+          body: "Please use the buttons and links we've provided on each page. Using your browser's Back, Forward, or Refresh buttons may terminate your active session for security protection."
+        }
+      ];
+
+      for (let i = 4; i <= 21; i++) {
+        initialMessages.push({
+          id: i,
+          date: `0${Math.max(1, 9 - Math.floor(i / 4))}-${String(28 - i).padStart(2, "0")}-2022`,
+          subject: i % 3 === 0
+            ? `Monthly Account Statement Available (#TD-2022-${100 + i})`
+            : i % 2 === 0
+              ? `Treasury Auction Schedule Update - Week ${i}`
+              : `Savings Bond Interest Accrual Notification #${i}`,
+          from: "TreasuryDirect Notices",
+          unread: i <= 8,
+          body: `This is official notice #${i} regarding your TreasuryDirect account. You can review your securities, purchase new Treasury bills, notes, bonds, TIPS, or savings bonds under BuyDirect®, and manage your bank details under Account Info.`
+        });
+      }
+
+      const generatedAccountNumber = String(
+        Math.floor(1000000000 + Math.random() * 9000000000)
+      );
+
+      const state = {
+        activeTab: "my-account",
+        loggedIn: true,
+        holdingsFilter: "ALL",
+        selectedMessageId: 1,
+        statusBanner: null,
+        account: {
+          accountNumber: generatedAccountNumber,
+          lastLogin: "09-28-2022 10:45 a.m. ET",
+          ownerName: "Primary Account Holder",
+          email: "investor@example.com",
+          phone: "800-555-0199",
+          address: "1500 Pennsylvania Ave NW, Washington, DC 20220",
+          bankName: "First National Checking",
+          routingNumber: "021000021",
+          bankAccountMasked: "****4829"
+        },
+        zeroPercentCofI: 0,
+        payrollZeroPercentCofI: 0,
+        holdings: [],
+        gifts: [],
+        history: [
+          {
+            id: "TXN-1001",
+            date: "09-28-2022",
+            type: "Login",
+            description: "Successful account sign-in",
+            amount: 0,
+            status: "Completed"
+          }
+        ],
+        messages: initialMessages
+      };
+
+      const mainContent = document.getElementById("mainContent");
+      const mainNav = document.getElementById("mainNav");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+
+      function formatCurrency(val, blankIfZero) {
+        if (blankIfZero && (!val || val === 0)) return "";
+        return "$" + Number(val || 0).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatShortZero(val) {
+        if (!val || val === 0) return "$.00";
+        return formatCurrency(val, false);
+      }
+
+      function getMarketableTotal() {
+        return state.holdings
+          .filter(h => h.category === "MARKETABLE SECURITIES")
+          .reduce((sum, h) => sum + h.amount, 0);
+      }
+
+      function getSavingsBondsTotal() {
+        return state.holdings
+          .filter(h => h.category === "SAVINGS BONDS")
+          .reduce((sum, h) => sum + h.amount, 0);
+      }
+
+      function getGiftTotal() {
+        return state.gifts.reduce((sum, g) => sum + g.amount, 0);
+      }
+
+      function getCurrentSecuritiesTotal() {
+        return getMarketableTotal() + getSavingsBondsTotal() + state.zeroPercentCofI + state.payrollZeroPercentCofI;
+      }
+
+      function setBanner(text, isError) {
+        state.statusBanner = { text, isError: !!isError };
+      }
+
+      function clearBanner() {
+        state.statusBanner = null;
+      }
+
+      function switchTab(tabId, filter) {
+        state.activeTab = tabId;
+        if (filter) state.holdingsFilter = filter;
+        clearBanner();
+        updateNavHighlight();
+        render();
+      }
+
+      function updateNavHighlight() {
+        const tabs = mainNav.querySelectorAll(".nav-tab");
+        tabs.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === state.activeTab && state.loggedIn);
+        });
+      }
+
+      function openModal(title, html) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      function renderBanner() {
+        if (!state.statusBanner) return "";
+        return `
+          <div class="status-banner ${state.statusBanner.isError ? "error" : ""}">
+            <span>${state.statusBanner.text}</span>
+            <button type="button" class="btn-secondary btn-sm" id="dismissBanner">Dismiss</button>
+          </div>
+        `;
+      }
+
+      function renderMyAccount() {
+        const currentSecTotal = getCurrentSecuritiesTotal();
+        const giftTotal = getGiftTotal();
+        const marketableTotal = getMarketableTotal();
+        const savingsTotal = getSavingsBondsTotal();
+        const msgCount = state.messages.length;
+
+        return `
+          ${renderBanner()}
+          <div class="welcome-row">
+            <h1 class="welcome-title">Welcome to Your Account Summary,</h1>
+            <span class="account-number-display">${escapeHtml(state.account.accountNumber)}</span>
+          </div>
+          <div class="last-login">Your last login was ${escapeHtml(state.account.lastLogin)}</div>
+          <p class="tagline">Buy and manage your U.S. Treasury securities online.</p>
+
+          <div class="important-box">
+            <div class="important-header">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9.5" fill="#1d4f91" />
+                <circle cx="10" cy="5.5" r="1.4" fill="#ffffff" />
+                <rect x="8.8" y="8.2" width="2.4" height="7.5" fill="#ffffff" />
+              </svg>
+              <span>Important message:</span>
+            </div>
+            <p class="important-text">
+              - Please use the buttons and links we've provided on each page. Using your browser to navigate (including the back, forward, and refresh buttons) will end your session. For security reasons, we recommend you close your Web browser when you are finished accessing your account.
+            </p>
+          </div>
+
+          <div class="summary-grid">
+            <div>
+              <div class="inbox-notice">
+                <svg width="20" height="16" viewBox="0 0 24 18" aria-hidden="true">
+                  <rect x="1" y="2" width="18" height="13" fill="#ffffff" stroke="#555555" stroke-width="1.3"/>
+                  <polyline points="1,2 10,9.5 19,2" fill="none" stroke="#555555" stroke-width="1.3"/>
+                  <circle cx="19" cy="13" r="3.2" fill="#e87722"/>
+                  <path d="M18,13 L20,13 M19,12 L19,14" stroke="#ffffff" stroke-width="1.2"/>
+                </svg>
+                <span>
+                  You have <span class="inbox-count">${msgCount} message(s)</span> in your <a data-action="go-inbox">Investor InBox</a>.
+                </span>
+              </div>
+
+              <table class="totals-list" aria-label="Account Totals">
+                <tr>
+                  <td class="totals-label">Your Current Securities Total:</td>
+                  <td class="totals-value">${currentSecTotal > 0 ? formatCurrency(currentSecTotal, false) : ""}</td>
+                </tr>
+                <tr>
+                  <td class="totals-label">Your Gift Box Total:</td>
+                  <td class="totals-value">${giftTotal > 0 ? formatCurrency(giftTotal, false) : ""}</td>
+                </tr>
+                <tr>
+                  <td class="totals-label">Your Zero-Percent C of I Total:</td>
+                  <td class="totals-value">${state.zeroPercentCofI > 0 ? formatCurrency(state.zeroPercentCofI, false) : ""}</td>
+                </tr>
+                <tr>
+                  <td class="totals-label">Your Payroll Zero-Percent<br/>C of I Total:</td>
+                  <td class="totals-value">${state.payrollZeroPercentCofI > 0 ? formatCurrency(state.payrollZeroPercentCofI, false) : ""}</td>
+                </tr>
+              </table>
+
+              <h2 class="section-heading-blue">Primary Account Information</h2>
+              <div class="section-heading-orange">Current Holdings</div>
+
+              <table class="td-table">
+                <thead>
+                  <tr>
+                    <th>Security Type</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><a data-action="go-holdings" data-filter="MARKETABLE SECURITIES">MARKETABLE SECURITIES</a></td>
+                    <td class="num">${formatCurrency(marketableTotal, true)}</td>
+                  </tr>
+                  <tr>
+                    <td><a data-action="go-holdings" data-filter="SAVINGS BONDS">SAVINGS BONDS</a></td>
+                    <td class="num">${formatCurrency(savingsTotal, true)}</td>
+                  </tr>
+                  <tr>
+                    <td>Zero-Percent C of I</td>
+                    <td class="num">${formatShortZero(state.zeroPercentCofI)}</td>
+                  </tr>
+                  <tr>
+                    <td>Payroll Zero % C of I</td>
+                    <td class="num">${formatShortZero(state.payrollZeroPercentCofI)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="info-direct-box">
+                <svg class="info-direct-bg" viewBox="0 0 150 380" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M150,0 C55,20 12,100 12,190 C12,280 55,360 150,380 L150,0 Z" fill="#82bdf0" />
+                  <circle cx="110" cy="112" r="19" fill="#ffffff" stroke="#5b9bd5" stroke-width="1" />
+                  <rect x="92" y="146" width="36" height="186" fill="#ffffff" stroke="#5b9bd5" stroke-width="1" />
+                </svg>
+                <div class="info-direct-content">
+                  <h3 class="info-direct-title">Info Direct</h3>
+                  <p>
+                    Savings Bond Rates:<br/>
+                    Bonds issued May-October 2022<br/>
+                    Series EE - 0.10 % *<br/>
+                    Series I - 9.62 %<br/>
+                    *These EEs will double in value if held 20 years
+                  </p>
+                  <p>
+                    Buy a Series I savings bond and ensure you get your confirmation e-mail for the purchase by 11:59:59 p.m. Eastern Time on October 28 and you will get 9.62% interest for the first six months.
+                  </p>
+                  <p>
+                    NEWS: You may be able to change your account's bank information by phone. To find out, call us at 844-284-2676. Or, if you prefer, you still can use FS Form 5512.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBuyDirect() {
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">BuyDirect® — Purchase U.S. Treasury Securities</h1>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span>Select Security &amp; Purchase Details</span>
+              <span>Funding Source: ${escapeHtml(state.account.bankName)} (${escapeHtml(state.account.bankAccountMasked)})</span>
+            </div>
+            <form id="buyForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="buySecurityType">Security Type</label>
+                  <select id="buySecurityType" required>
+                    <option value="Series I Savings Bond|SAVINGS BONDS|9.62%">Series I Savings Bond (9.62%)</option>
+                    <option value="Series EE Savings Bond|SAVINGS BONDS|0.10%">Series EE Savings Bond (0.10%)</option>
+                    <option value="13-Week Treasury Bill|MARKETABLE SECURITIES|3.25%">13-Week Treasury Bill (3.25%)</option>
+                    <option value="26-Week Treasury Bill|MARKETABLE SECURITIES|3.85%">26-Week Treasury Bill (3.85%)</option>
+                    <option value="2-Year Treasury Note|MARKETABLE SECURITIES|4.12%">2-Year Treasury Note (4.12%)</option>
+                    <option value="10-Year Treasury Note|MARKETABLE SECURITIES|3.75%">10-Year Treasury Note (3.75%)</option>
+                    <option value="10-Year TIPS|MARKETABLE SECURITIES|1.45% + CPI">10-Year TIPS (1.45% + CPI)</option>
+                    <option value="Zero-Percent C of I|COFI|0.00%">Zero-Percent C of I (0.00%)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="buyAmount">Purchase Amount ($25 – $10,000)</label>
+                  <input type="number" id="buyAmount" min="25" max="100000" step="0.01" value="1000" required />
+                </div>
+                <div class="form-group">
+                  <label for="buySource">Source of Funds</label>
+                  <select id="buySource">
+                    <option value="Bank">${escapeHtml(state.account.bankName)} (${escapeHtml(state.account.bankAccountMasked)})</option>
+                    <option value="CofI">Zero-Percent C of I (${formatCurrency(state.zeroPercentCofI, false)})</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="buyDate">Purchase / Issue Date</label>
+                  <input type="date" id="buyDate" value="2022-09-28" required />
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Submit Purchase</button>
+                <button type="button" class="btn-secondary" data-action="go-account">Return to Account Summary</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderCurrentHoldings() {
+        const filtered = state.holdingsFilter === "ALL"
+          ? state.holdings
+          : state.holdings.filter(h => h.category === state.holdingsFilter);
+
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">Current Holdings</h1>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span>Portfolio Holdings (${filtered.length})</span>
+              <div>
+                <select id="holdingsFilterSelect" style="font-size:11px; padding:2px 4px;">
+                  <option value="ALL" ${state.holdingsFilter === "ALL" ? "selected" : ""}>All Securities</option>
+                  <option value="MARKETABLE SECURITIES" ${state.holdingsFilter === "MARKETABLE SECURITIES" ? "selected" : ""}>Marketable Securities</option>
+                  <option value="SAVINGS BONDS" ${state.holdingsFilter === "SAVINGS BONDS" ? "selected" : ""}>Savings Bonds</option>
+                </select>
+              </div>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <p style="margin:8px 0;">No securities currently held in this category. Use <a data-action="go-buy">BuyDirect®</a> to purchase Treasury securities or Savings Bonds.</p>
+            ` : `
+              <table class="td-table td-table-wide">
+                <thead>
+                  <tr>
+                    <th>Confirmation #</th>
+                    <th>Security</th>
+                    <th>Category</th>
+                    <th>Issue Date</th>
+                    <th>Rate</th>
+                    <th class="num">Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(h => `
+                    <tr>
+                      <td>${escapeHtml(h.id)}</td>
+                      <td>${escapeHtml(h.name)}</td>
+                      <td><span class="badge badge-blue">${escapeHtml(h.category)}</span></td>
+                      <td>${escapeHtml(h.issueDate)}</td>
+                      <td>${escapeHtml(h.rate)}</td>
+                      <td class="num">${formatCurrency(h.amount, false)}</td>
+                      <td>
+                        <button type="button" class="btn-secondary btn-sm" data-redeem="${escapeHtml(h.id)}">Redeem</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            `}
+
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" data-action="go-buy">Buy New Security</button>
+              <button type="button" class="btn-secondary" data-action="go-account">Account Summary</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderManageDirect() {
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">ManageDirect®</h1>
+          <div class="action-grid">
+            <div class="action-tile">
+              <div>
+                <h4>Fund Zero-Percent C of I</h4>
+                <p>Add funds from your linked bank account to your Zero-Percent Certificate of Indebtedness for instant future purchases.</p>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="number" id="cofiDepositAmt" value="500" min="25" step="25" style="width:90px; padding:4px; font-size:11px; border:1px solid #999;" />
+                <button type="button" class="btn-primary btn-sm" id="btnAddCofI">Deposit</button>
+              </div>
+            </div>
+
+            <div class="action-tile">
+              <div>
+                <h4>Payroll Zero % C of I</h4>
+                <p>Simulate a payroll allotment deposit into your Payroll Zero-Percent Certificate of Indebtedness.</p>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="number" id="payrollDepositAmt" value="200" min="10" step="10" style="width:90px; padding:4px; font-size:11px; border:1px solid #999;" />
+                <button type="button" class="btn-primary btn-sm" id="btnAddPayroll">Add Allotment</button>
+              </div>
+            </div>
+
+            <div class="action-tile">
+              <div>
+                <h4>Redeem Securities</h4>
+                <p>View and redeem eligible Savings Bonds or Zero-Percent C of I balances directly to your linked bank account.</p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" data-action="go-holdings" data-filter="ALL">Go to Current Holdings</button>
+            </div>
+
+            <div class="action-tile">
+              <div>
+                <h4>Update Bank Information (FS Form 5512)</h4>
+                <p>Review or update your linked bank routing and account numbers, or call 844-284-2676 for phone verification.</p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" data-action="go-account-info">Edit Account Info</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAccountInfo() {
+        const a = state.account;
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">Account Info</h1>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span>Primary Account &amp; Banking Information</span>
+              <span>Account: ${escapeHtml(a.accountNumber)}</span>
+            </div>
+            <form id="accountInfoForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="accNumberInput">Account Number</label>
+                  <input type="text" id="accNumberInput" value="${escapeHtml(a.accountNumber)}" required />
+                </div>
+                <div class="form-group">
+                  <label for="accOwnerInput">Primary Owner Name</label>
+                  <input type="text" id="accOwnerInput" value="${escapeHtml(a.ownerName)}" required />
+                </div>
+                <div class="form-group">
+                  <label for="accEmailInput">Confirmation Email</label>
+                  <input type="email" id="accEmailInput" value="${escapeHtml(a.email)}" required />
+                </div>
+                <div class="form-group">
+                  <label for="accPhoneInput">Phone Number</label>
+                  <input type="text" id="accPhoneInput" value="${escapeHtml(a.phone)}" required />
+                </div>
+                <div class="form-group">
+                  <label for="accBankInput">Linked Bank Name</label>
+                  <input type="text" id="accBankInput" value="${escapeHtml(a.bankName)}" required />
+                </div>
+                <div class="form-group">
+                  <label for="accRoutingInput">Bank Routing Number</label>
+                  <input type="text" id="accRoutingInput" value="${escapeHtml(a.routingNumber)}" required />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="accAddressInput">Mailing Address</label>
+                <input type="text" id="accAddressInput" value="${escapeHtml(a.address)}" required />
+              </div>
+              <button type="submit" class="btn-primary">Save Account Changes</button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderHistory() {
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">Transaction History</h1>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span>Recent Account Activity (${state.history.length})</span>
+            </div>
+            <table class="td-table td-table-wide">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.history.slice().reverse().map(item => `
+                  <tr>
+                    <td>${escapeHtml(item.id)}</td>
+                    <td>${escapeHtml(item.date)}</td>
+                    <td><span class="badge badge-orange">${escapeHtml(item.type)}</span></td>
+                    <td>${escapeHtml(item.description)}</td>
+                    <td class="num">${item.amount > 0 ? formatCurrency(item.amount, false) : "—"}</td>
+                    <td><span class="badge badge-green">${escapeHtml(item.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderInvestorInbox() {
+        const selected = state.messages.find(m => m.id === state.selectedMessageId) || state.messages[0];
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">Investor InBox (${state.messages.length} messages)</h1>
+          <div class="inbox-layout">
+            <div class="msg-list">
+              ${state.messages.length === 0 ? `<div style="padding:12px;">Your Investor InBox is empty.</div>` : state.messages.map(m => `
+                <div class="msg-item ${m.unread ? "unread" : ""} ${selected && m.id === selected.id ? "selected" : ""}" data-msg-id="${m.id}">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+                    <span>${escapeHtml(m.from)}</span>
+                    <span style="color:#666;">${escapeHtml(m.date)}</span>
+                  </div>
+                  <div>${escapeHtml(m.subject)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="msg-reader">
+              ${selected ? `
+                <div style="border-bottom:1px solid #dcdcdc; padding-bottom:8px; margin-bottom:10px;">
+                  <div style="font-size:13px; font-weight:bold; color:#1d4f91;">${escapeHtml(selected.subject)}</div>
+                  <div style="font-size:10.5px; color:#555; margin-top:3px;">From: ${escapeHtml(selected.from)} | Date: ${escapeHtml(selected.date)}</div>
+                </div>
+                <p style="margin:0 0 14px 0; font-size:11.5px; line-height:1.5;">${escapeHtml(selected.body)}</p>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn-secondary btn-sm" id="btnToggleUnread">${selected.unread ? "Mark Read" : "Mark Unread"}</button>
+                  <button type="button" class="btn-primary btn-sm" id="btnDeleteMsg">Delete Message</button>
+                </div>
+              ` : `<p>Select a message to read.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderGiftBox() {
+        return `
+          ${renderBanner()}
+          <h1 class="welcome-title" style="margin-bottom:8px;">Gift Box</h1>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span>Purchase a Gift Savings Bond</span>
+              <span>Gift Box Total: ${formatCurrency(getGiftTotal(), false)}</span>
+            </div>
+            <form id="giftForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="giftRecipient">Recipient Full Name</label>
+                  <input type="text" id="giftRecipient" placeholder="e.g., Jordan Taylor" required />
+                </div>
+                <div class="form-group">
+                  <label for="giftType">Gift Bond Type</label>
+                  <select id="giftType">
+                    <option value="Series I Savings Bond (9.62%)">Series I Savings Bond (9.62%)</option>
+                    <option value="Series EE Savings Bond (0.10%)">Series EE Savings Bond (0.10%)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="giftAmount">Gift Amount ($25 – $10,000)</label>
+                  <input type="number" id="giftAmount" min="25" max="10000" step="0.01" value="100" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Add Gift Bond to Gift Box</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header"><span>Undelivered Gifts (${state.gifts.length})</span></div>
+            ${state.gifts.length === 0 ? `<p style="margin:4px 0;">Your Gift Box is currently empty.</p>` : `
+              <table class="td-table td-table-wide">
+                <thead>
+                  <tr>
+                    <th>Gift ID</th>
+                    <th>Recipient</th>
+                    <th>Bond Type</th>
+                    <th class="num">Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.gifts.map(g => `
+                    <tr>
+                      <td>${escapeHtml(g.id)}</td>
+                      <td>${escapeHtml(g.recipient)}</td>
+                      <td>${escapeHtml(g.type)}</td>
+                      <td class="num">${formatCurrency(g.amount, false)}</td>
+                      <td><button type="button" class="btn-green btn-sm" data-deliver-gift="${escapeHtml(g.id)}">Deliver Gift</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            `}
+          </div>
+        `;
+      }
+
+      function renderLoggedOff() {
+        return `
+          <div class="logoff-screen">
+            <h2 style="color:#1d4f91; margin-top:0;">You Have Logged Off TreasuryDirect®</h2>
+            <p>For your security, your session has been closed. Close your browser window or click below to sign back in to your Account Summary.</p>
+            <button type="button" class="btn-primary" id="btnLogBackIn">Log Back In</button>
+          </div>
+        `;
+      }
+
+      function render() {
+        if (!state.loggedIn) {
+          mainContent.innerHTML = renderLoggedOff();
+          document.getElementById("btnLogBackIn").addEventListener("click", () => {
+            state.loggedIn = true;
+            state.activeTab = "my-account";
+            updateNavHighlight();
+            render();
+          });
+          return;
+        }
+
+        switch (state.activeTab) {
+          case "my-account":
+            mainContent.innerHTML = renderMyAccount();
+            break;
+          case "buy-direct":
+            mainContent.innerHTML = renderBuyDirect();
+            break;
+          case "current-holdings":
+            mainContent.innerHTML = renderCurrentHoldings();
+            break;
+          case "manage-direct":
+            mainContent.innerHTML = renderManageDirect();
+            break;
+          case "account-info":
+            mainContent.innerHTML = renderAccountInfo();
+            break;
+          case "history":
+            mainContent.innerHTML = renderHistory();
+            break;
+          case "investor-inbox":
+            mainContent.innerHTML = renderInvestorInbox();
+            break;
+          case "gift-box":
+            mainContent.innerHTML = renderGiftBox();
+            break;
+        }
+        bindViewEvents();
+      }
+
+      function bindViewEvents() {
+        const dismiss = document.getElementById("dismissBanner");
+        if (dismiss) dismiss.addEventListener("click", () => { clearBanner(); render(); });
+
+        mainContent.querySelectorAll("[data-action='go-inbox']").forEach(el =>
+          el.addEventListener("click", () => switchTab("investor-inbox"))
+        );
+        mainContent.querySelectorAll("[data-action='go-buy']").forEach(el =>
+          el.addEventListener("click", () => switchTab("buy-direct"))
+        );
+        mainContent.querySelectorAll("[data-action='go-account']").forEach(el =>
+          el.addEventListener("click", () => switchTab("my-account"))
+        );
+        mainContent.querySelectorAll("[data-action='go-account-info']").forEach(el =>
+          el.addEventListener("click", () => switchTab("account-info"))
+        );
+        mainContent.querySelectorAll("[data-action='go-holdings']").forEach(el =>
+          el.addEventListener("click", () => switchTab("current-holdings", el.dataset.filter || "ALL"))
+        );
+
+        const buyForm = document.getElementById("buyForm");
+        if (buyForm) {
+          buyForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const [name, category, rate] = document.getElementById("buySecurityType").value.split("|");
+            const amount = parseFloat(document.getElementById("buyAmount").value);
+            const source = document.getElementById("buySource").value;
+            const issueDate = document.getElementById("buyDate").value;
+
+            if (isNaN(amount) || amount < 25) {
+              setBanner("Minimum purchase amount is $25.00.", true);
+              render();
+              return;
+            }
+            if (source === "CofI" && amount > state.zeroPercentCofI) {
+              setBanner("Insufficient Zero-Percent C of I balance for this purchase.", true);
+              render();
+              return;
+            }
+            if (source === "CofI") {
+              state.zeroPercentCofI -= amount;
+            }
+
+            const confId = "TD-" + Math.floor(100000 + Math.random() * 900000);
+            if (category === "COFI") {
+              state.zeroPercentCofI += amount;
+            } else {
+              state.holdings.push({ id: confId, name, category, issueDate, rate, amount });
+            }
+
+            state.history.push({
+              id: confId,
+              date: issueDate,
+              type: "Purchase",
+              description: `${name} (${source === "CofI" ? "Zero-Percent C of I" : state.account.bankName})`,
+              amount,
+              status: "Confirmed"
+            });
+
+            state.messages.unshift({
+              id: Date.now(),
+              date: issueDate,
+              subject: `Purchase Confirmation (${confId}) - ${name}`,
+              from: "TreasuryDirect Confirmations",
+              unread: true,
+              body: `Your purchase of ${formatCurrency(amount, false)} in ${name} (${rate}) has been confirmed under reference ${confId}.`
+            });
+            state.selectedMessageId = state.messages[0].id;
+
+            setBanner(`Purchase confirmed (${confId}): ${formatCurrency(amount, false)} in ${name}.`, false);
+            render();
+          });
+        }
+
+        const holdingsFilterSelect = document.getElementById("holdingsFilterSelect");
+        if (holdingsFilterSelect) {
+          holdingsFilterSelect.addEventListener("change", e => {
+            state.holdingsFilter = e.target.value;
+            render();
+          });
+        }
+
+        mainContent.querySelectorAll("[data-redeem]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.redeem;
+            const idx = state.holdings.findIndex(h => h.id === id);
+            if (idx !== -1) {
+              const item = state.holdings[idx];
+              state.holdings.splice(idx, 1);
+              state.history.push({
+                id: "RED-" + Math.floor(10000 + Math.random() * 90000),
+                date: "09-28-2022",
+                type: "Redemption",
+                description: `Redeemed ${item.name} (${item.id}) to ${state.account.bankAccountMasked}`,
+                amount: item.amount,
+                status: "Processed"
+              });
+              setBanner(`Redeemed ${item.name} (${formatCurrency(item.amount, false)}) to your linked bank account.`, false);
+              render();
+            }
+          });
+        });
+
+        const btnAddCofI = document.getElementById("btnAddCofI");
+        if (btnAddCofI) {
+          btnAddCofI.addEventListener("click", () => {
+            const amt = parseFloat(document.getElementById("cofiDepositAmt").value);
+            if (!isNaN(amt) && amt >= 25) {
+              state.zeroPercentCofI += amt;
+              state.history.push({
+                id: "COFI-" + Math.floor(10000 + Math.random() * 90000),
+                date: "09-28-2022",
+                type: "Deposit",
+                description: "Zero-Percent C of I funding",
+                amount: amt,
+                status: "Completed"
+              });
+              setBanner(`Added ${formatCurrency(amt, false)} to Zero-Percent C of I.`, false);
+              render();
+            }
+          });
+        }
+
+        const btnAddPayroll = document.getElementById("btnAddPayroll");
+        if (btnAddPayroll) {
+          btnAddPayroll.addEventListener("click", () => {
+            const amt = parseFloat(document.getElementById("payrollDepositAmt").value);
+            if (!isNaN(amt) && amt >= 10) {
+              state.payrollZeroPercentCofI += amt;
+              state.history.push({
+                id: "PAY-" + Math.floor(10000 + Math.random() * 90000),
+                date: "09-28-2022",
+                type: "Payroll",
+                description: "Payroll Zero-Percent C of I allotment",
+                amount: amt,
+                status: "Completed"
+              });
+              setBanner(`Added ${formatCurrency(amt, false)} to Payroll Zero-Percent C of I.`, false);
+              render();
+            }
+          });
+        }
+
+        const accountInfoForm = document.getElementById("accountInfoForm");
+        if (accountInfoForm) {
+          accountInfoForm.addEventListener("submit", e => {
+            e.preventDefault();
+            state.account.accountNumber = document.getElementById("accNumberInput").value.trim() || generatedAccountNumber;
+            state.account.ownerName = document.getElementById("accOwnerInput").value.trim();
+            state.account.email = document.getElementById("accEmailInput").value.trim();
+            state.account.phone = document.getElementById("accPhoneInput").value.trim();
+            state.account.bankName = document.getElementById("accBankInput").value.trim();
+            state.account.routingNumber = document.getElementById("accRoutingInput").value.trim();
+            state.account.address = document.getElementById("accAddressInput").value.trim();
+            setBanner("Primary Account Information updated.", false);
+            render();
+          });
+        }
+
+        mainContent.querySelectorAll("[data-msg-id]").forEach(el => {
+          el.addEventListener("click", () => {
+            const id = Number(el.dataset.msgId);
+            state.selectedMessageId = id;
+            const msg = state.messages.find(m => m.id === id);
+            if (msg) msg.unread = false;
+            render();
+          });
+        });
+
+        const btnToggleUnread = document.getElementById("btnToggleUnread");
+        if (btnToggleUnread) {
+          btnToggleUnread.addEventListener("click", () => {
+            const msg = state.messages.find(m => m.id === state.selectedMessageId);
+            if (msg) {
+              msg.unread = !msg.unread;
+              render();
+            }
+          });
+        }
+
+        const btnDeleteMsg = document.getElementById("btnDeleteMsg");
+        if (btnDeleteMsg) {
+          btnDeleteMsg.addEventListener("click", () => {
+            state.messages = state.messages.filter(m => m.id !== state.selectedMessageId);
+            state.selectedMessageId = state.messages[0] ? state.messages[0].id : null;
+            setBanner("Message deleted from Investor InBox.", false);
+            render();
+          });
+        }
+
+        const giftForm = document.getElementById("giftForm");
+        if (giftForm) {
+          giftForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const recipient = document.getElementById("giftRecipient").value.trim();
+            const type = document.getElementById("giftType").value;
+            const amount = parseFloat(document.getElementById("giftAmount").value);
+            if (!recipient || isNaN(amount) || amount < 25) return;
+            const giftId = "GFT-" + Math.floor(10000 + Math.random() * 90000);
+            state.gifts.push({ id: giftId, recipient, type, amount });
+            state.history.push({
+              id: giftId,
+              date: "09-28-2022",
+              type: "Gift Purchase",
+              description: `Gift ${type} for ${recipient}`,
+              amount,
+              status: "In Gift Box"
+            });
+            setBanner(`Added ${formatCurrency(amount, false)} gift bond for ${recipient} to Gift Box.`, false);
+            render();
+          });
+        }
+
+        mainContent.querySelectorAll("[data-deliver-gift]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.deliverGift;
+            const idx = state.gifts.findIndex(g => g.id === id);
+            if (idx !== -1) {
+              const g = state.gifts[idx];
+              state.gifts.splice(idx, 1);
+              state.history.push({
+                id: "DLV-" + Math.floor(10000 + Math.random() * 90000),
+                date: "09-28-2022",
+                type: "Gift Delivered",
+                description: `Delivered ${g.type} to ${g.recipient}`,
+                amount: g.amount,
+                status: "Delivered"
+              });
+              setBanner(`Gift bond for ${g.recipient} (${formatCurrency(g.amount, false)}) marked as delivered.`, false);
+              render();
+            }
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Global Header & Nav Event Listeners
+      mainNav.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!state.loggedIn) state.loggedIn = true;
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      document.getElementById("logoHome").addEventListener("click", () => {
+        if (!state.loggedIn) state.loggedIn = true;
+        switchTab("my-account");
+      });
+
+      document.getElementById("btnLogoff").addEventListener("click", () => {
+        state.loggedIn = false;
+        updateNavHighlight();
+        render();
+      });
+
+      document.getElementById("btnHelp").addEventListener("click", () => {
+        openModal("TreasuryDirect® Help", `
+          <p><strong>Navigation Tips:</strong> Always use the blue/orange navigation tabs and in-page buttons rather than your browser's Back, Forward, or Refresh buttons.</p>
+          <p><strong>Buying Securities:</strong> Click <em>BuyDirect®</em> to purchase Series I or EE Savings Bonds, Treasury Bills, Notes, Bonds, or TIPS.</p>
+          <p><strong>Customer Support:</strong> Call <strong>844-284-2676</strong> for assistance with bank updates or account questions.</p>
+        `);
+      });
+
+      document.getElementById("linkHowDoI").addEventListener("click", () => {
+        openModal("How do I...?", `
+          <ul style="padding-left:18px; margin:0;">
+            <li><strong>Buy a Series I Savings Bond?</strong> Go to <em>BuyDirect®</em>, choose Series I Savings Bond (9.62%), enter an amount ($25–$10,000), and submit.</li>
+            <li><strong>Check my messages?</strong> Click <em>Investor InBox</em> or the message count link on your Account Summary.</li>
+            <li><strong>Change my bank account?</strong> Call 844-284-2676, use FS Form 5512, or update details in <em>Account Info</em>.</li>
+          </ul>
+        `);
+      });
+
+      document.getElementById("linkWhatsNew").addEventListener("click", () => {
+        openModal("What's New in TreasuryDirect®", `
+          <p><strong>Savings Bond Rates (May–October 2022):</strong></p>
+          <p>Series I Savings Bonds are earning <strong>9.62%</strong> for the first six months. Series EE Bonds earn <strong>0.10%</strong> and are guaranteed to double in value if held 20 years.</p>
+          <p><strong>Phone Bank Updates:</strong> Eligible account holders can now update bank routing/account information by calling 844-284-2676.</p>
+        `);
+      });
+
+      document.getElementById("linkContactUs").addEventListener("click", () => {
+        openModal("Contact TreasuryDirect®", `
+          <p><strong>Phone Support:</strong> 844-284-2676 (Monday–Friday, 8:00 a.m. – 6:00 p.m. ET)</p>
+          <p><strong>Paper Form:</strong> FS Form 5512 (Bank Change Request)</p>
+          <p><strong>Mailing Address:</strong> Treasury Retail Securities Services, P.O. Box 9150, Minneapolis, MN 55480-9150</p>
+        `);
+      });
+
+      document.getElementById("footerPrivacy").addEventListener("click", () => {
+        openModal("Privacy & Security Notice", `
+          <p>This is an interactive HTML recreation of the TreasuryDirect® Account Summary interface running locally in your browser. No real financial data or credentials are transmitted.</p>
+        `);
+      });
+
+      document.getElementById("footerTerms").addEventListener("click", () => {
+        openModal("Terms & Conditions", `
+          <p>All calculations, holdings, messages, and transactions in this page are interactive client-side simulations for demonstration and workflow testing.</p>
+        `);
+      });
+
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", e => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
